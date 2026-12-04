@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Khuất Tư Duy — Trắc Nghiệm Tâm Lý 2 Phút</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --danger: #f43f5e;
+      --success: #10b981;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Intro Screen */
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .rules {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .rules li {
+      list-style: none;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules li:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px var(--accent-glow);
+    }
+
+    /* Quiz Header */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .timer.warning {
+      color: var(--danger);
+      border-color: rgba(244, 63, 94, 0.5);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question */
+    .scenario {
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.3rem;
+      line-height: 1.45;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* Result Screen */
+    .result-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .archetype-title {
+      font-size: 1.9rem;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+
+    .archetype-tagline {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .bars-box {
+      background: rgba(15, 23, 42, 0.65);
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: #e2e8f0;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .analysis-card {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .analysis-card.blindspot {
+      border-left-color: var(--danger);
+    }
+
+    .analysis-card.advice {
+      border-left-color: var(--success);
+    }
+
+    .analysis-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+    }
+
+    .analysis-card p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 22px; }
+      h1 { font-size: 1.6rem; }
+      .question-text { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- MÀN HÌNH BẮT ĐẦU -->
+    <div id="intro-screen">
+      <span class="badge">TRẮC NGHIỆM TÂM LÝ • 120 GIÂY</span>
+      <h1>Góc Khuất Tư Duy</h1>
+      <p class="subtitle">
+        10 tình huống giả định dưới áp lực thời gian. Không có đáp án đúng hay sai — chỉ có phản xạ bản năng bộc lộ con người thật đằng sau lớp mặt nạ xã hội của bạn.
+      </p>
+      <ul class="rules">
+        <li>⏱️ <strong>Giới hạn 2 phút:</strong> Đừng suy nghĩ quá lâu để "tô hồng" câu trả lời.</li>
+        <li>🎭 <strong>Hỏi xoáy đánh đổi:</strong> Mỗi lựa chọn đều có cái giá riêng của nó.</li>
+        <li>🧠 <strong>Giải mã đa chiều:</strong> Phân tích bản chất, điểm mù và lời khuyên cá nhân.</li>
+      </ul>
+      <button class="btn" id="start-btn">Bắt đầu thử thách 2 phút</button>
+    </div>
+
+    <!-- MÀN HÌNH CÂU HỎI -->
+    <div id="quiz-screen" class="hidden">
+      <div class="quiz-header">
+        <span class="progress-text" id="progress-text">Câu 1 / 10</span>
+        <span class="timer" id="timer">02:00</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="scenario" id="scenario-text">Tình huống 01</div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+    </div>
+
+    <!-- MÀN HÌNH KẾT QUẢ -->
+    <div id="result-screen" class="hidden">
+      <div class="result-header">
+        <span class="badge" id="result-sub">NGUYÊN MẪU TÂM LÝ CỦA BẠN</span>
+        <h2 class="archetype-title" id="archetype-title"></h2>
+        <p class="archetype-tagline" id="archetype-tagline"></p>
+      </div>
+
+      <div class="bars-box" id="bars-container"></div>
+
+      <div class="analysis-card">
+        <h3>🔍 Bản chất thật & Mặt nạ xã hội</h3>
+        <p id="core-trait"></p>
+      </div>
+
+      <div class="analysis-card blindspot">
+        <h3>⚠️ Điểm mù tâm lý (Dễ tự làm khó mình)</h3>
+        <p id="blind-spot"></p>
+      </div>
+
+      <div class="analysis-card advice">
+        <h3>💡 Lời khuyên dành riêng cho bạn</h3>
+        <p id="advice-text"></p>
+      </div>
+
+      <button class="btn" id="restart-btn" style="margin-top: 12px;">Chơi lại từ đầu</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        scenario: "Tình huống 01 • Lòng trung thành & Sự thật",
+        question: "Bạn vô tình phát hiện đồng nghiệp thân thiết làm sai số liệu nghiêm trọng. Nếu báo cáo, họ mất việc; nếu im lặng, dự án của cả nhóm có nguy cơ sụp đổ. Bạn làm gì?",
+        options: [
+          { text: "Báo cáo thẳng với quản lý kèm phương án khắc phục để bảo vệ đại cục.", weights: { strategist: 3, architect: 1 } },
+          { text: "Gặp riêng người đó, ép họ tự đứng ra nhận lỗi trong vòng 24 giờ.", weights: { empath: 2, strategist: 2 } },
+          { text: "Âm thầm sửa lại số liệu nếu có thể, miễn sao mọi thứ trôi chảy.", weights: { maverick: 2, empath: 2 } },
+          { text: "Rút khỏi dự án hoặc giữ khoảng cách để không bị liên lụy trách nhiệm.", weights: { architect: 3, strategist: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 02 • Cám dỗ trong bóng tối",
+        question: "Trong một căn phòng không camera, bạn nhặt được chiếc phong bì dày tiền mặt không ghi tên ai. Phản xạ đầu tiên của bạn là gì?",
+        options: [
+          { text: "Đứng yên quan sát xung quanh vài phút xem đây có phải bẫy thử lòng không.", weights: { strategist: 3, architect: 1 } },
+          { text: "Nộp lại cho ban quản lý tòa nhà vì nghĩ tới sự hoảng loạn của người mất.", weights: { empath: 3, architect: 1 } },
+          { text: "Cầm lấy và rời đi nhanh chóng — cơ hội không tự đến lần hai.", weights: { maverick: 3, strategist: 1 } },
+          { text: "Để nguyên tại chỗ không chạm vào, tránh rắc rối không thuộc về mình.", weights: { architect: 3, strategist: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 03 • Ngã rẽ sự nghiệp",
+        question: "Bạn nhận được 2 lời mời cùng lúc: một công việc lương gấp đôi nhưng lặp đi lặp lại vô nghĩa, và một dự án khởi nghiệp rủi ro cao nhưng đúng đam mê.",
+        options: [
+          { text: "Chọn việc lương gấp đôi, dùng tiền đó nuôi đam mê vào cuối tuần.", weights: { strategist: 3, architect: 1 } },
+          { text: "Nhảy vào dự án khởi nghiệp — thà thất bại còn hơn sống cuộc đời nhàm chán.", weights: { maverick: 3, empath: 1 } },
+          { text: "Chọn nơi có người dẫn dắt và đội ngũ khiến mình cảm thấy thuộc về.", weights: { empath: 3, architect: 1 } },
+          { text: "Từ chối cả hai nếu cảm thấy chưa cái nào khớp với lộ trình dài hạn.", weights: { architect: 3, strategist: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 04 • Kế hoạch đổ vỡ",
+        question: "Chuyến du lịch bạn chuẩn bị suốt 2 tháng bị hủy ngay sát giờ bay vì bão lớn. Bạn phản ứng thế nào?",
+        options: [
+          { text: "Lập tức đặt vé đi một nơi khác không có bão ngay tại sân bay.", weights: { maverick: 3, strategist: 1 } },
+          { text: "Bực bội nhưng nhanh chóng tính toán cách hoàn tiền vé và khách sạn tối đa.", weights: { strategist: 3, architect: 1 } },
+          { text: "Về nhà pha trà, đọc sách — thực ra được ở một mình cũng không tệ.", weights: { architect: 3, empath: 1 } },
+          { text: "Gọi hội bạn tụ tập ăn uống tại chỗ để cả nhóm đỡ tụt tâm trạng.", weights: { empath: 3, maverick: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 05 • Nỗi oan công khai",
+        question: "Bạn bị hiểu lầm nặng nề trước đám đông. Cách duy nhất để minh oan là tung ra bí mật đời tư của một người khác.",
+        options: [
+          { text: "Tung ra ngay lập tức — tôi không có nghĩa vụ gánh tội thay kẻ khác.", weights: { strategist: 3, maverick: 1 } },
+          { text: "Im lặng chịu thiệt một thời gian, tin rằng thời gian sẽ tự phơi bày sự thật.", weights: { architect: 3, empath: 1 } },
+          { text: "Tìm cách phản biện sắc bén vào lỗ hổng lập luận của đám đông mà không cần lôi ai vào.", weights: { strategist: 2, architect: 2 } },
+          { text: "Nhắn tin riêng gây áp lực buộc người kia tự lên tiếng giải oan cho mình.", weights: { empath: 2, maverick: 2 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 06 • Năng lực đánh đổi",
+        question: "Nếu buộc phải chọn một năng lực nhưng kèm tác dụng phụ vĩnh viễn, bạn chọn gì?",
+        options: [
+          { text: "Đọc được suy nghĩ người khác, nhưng không bao giờ tắt được tiếng ồn trong đầu.", weights: { empath: 2, architect: 2 } },
+          { text: "Biết trước tương lai 24 giờ, nhưng không thể thay đổi kết cục của người thân.", weights: { strategist: 3, architect: 1 } },
+          { text: "Thao túng cảm xúc đám đông, nhưng bản thân dần mất khả năng rung động.", weights: { strategist: 2, maverick: 2 } },
+          { text: "Tự do dịch chuyển tới bất cứ đâu, nhưng không bao giờ có một mái nhà cố định.", weights: { maverick: 3, architect: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 07 • Kẹt trong thang máy",
+        question: "Thang máy đột ngột tắt đèn và kẹt cứng giữa tầng 15 cùng 4 người lạ đang hoảng loạn. Hành động đầu tiên của bạn là gì?",
+        options: [
+          { text: "Bấm nút chuông cứu hộ, kiểm tra sóng điện thoại và phân công mọi người tiết kiệm oxy.", weights: { strategist: 3, maverick: 1 } },
+          { text: "Trấn an người đang khóc hoặc khó thở đứng gần mình nhất.", weights: { empath: 3, architect: 1 } },
+          { text: "Ngồi dựa lưng vào góc tường, giữ nhịp thở đều để không tiêu hao năng lượng.", weights: { architect: 3, strategist: 1 } },
+          { text: "Kể vài câu chuyện đùa phá tan bầu không khí ngột ngạt.", weights: { maverick: 3, empath: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 08 • Lời khen giả tạo",
+        question: "Một người vốn không ưa bạn bất ngờ khen ngợi bạn hết lời trước mặt cấp trên. Bạn nghĩ gì trong đầu?",
+        options: [
+          { text: "“Họ đang chuẩn bị nhờ vả hoặc đẩy trách nhiệm gì cho mình đây?”", weights: { strategist: 3, architect: 1 } },
+          { text: "Mỉm cười cảm ơn xã giao, kệ họ diễn sao cũng được miễn mình có lợi.", weights: { maverick: 2, strategist: 2 } },
+          { text: "Tự hỏi liệu trước đây mình có hiểu lầm họ không, biết đâu họ muốn làm hòa.", weights: { empath: 3, architect: 1 } },
+          { text: "Cảm thấy khó chịu vì sự giả tạo, chỉ muốn cuộc trò chuyện kết thúc nhanh.", weights: { architect: 3, empath: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 09 • 24 giờ cuối cùng",
+        question: "Giả sử chỉ còn 24 giờ để sống và mọi ràng buộc xã hội biến mất, bạn sẽ làm gì?",
+        options: [
+          { text: "Ở bên những người quan trọng nhất, nói hết những lời chưa từng dám nói.", weights: { empath: 3, architect: 1 } },
+          { text: "Làm một điều điên rồ, mạo hiểm nhất mà cả đời chưa từng dám thử.", weights: { maverick: 3, strategist: 1 } },
+          { text: "Sắp xếp gọn gàng toàn bộ tài sản, mật khẩu, di chúc để không làm phiền người ở lại.", weights: { strategist: 3, architect: 1 } },
+          { text: "Đến một nơi thật yên tĩnh ngắm hoàng hôn và viết lại những suy ngẫm cuối cùng.", weights: { architect: 3, empath: 1 } }
+        ]
+      },
+      {
+        scenario: "Tình huống 10 • Hiệu ứng người ngoài cuộc",
+        question: "Giữa ngã tư đông đúc, một người ngã xe nằm bất động nhưng hàng chục người xung quanh chỉ đứng nhìn và quay phim. Bạn sẽ làm gì?",
+        options: [
+          { text: "Lao vào sơ cứu ngay và chỉ thẳng mặt một người bất kỳ yêu cầu họ gọi cấp cứu.", weights: { strategist: 2, empath: 2 } },
+          { text: "Chạy tới che chắn dòng xe cộ và giữ an toàn hiện trường trước tiên.", weights: { maverick: 2, strategist: 2 } },
+          { text: "Quỳ xuống nắm tay nạn nhân, hỏi thăm tình trạng để họ không cảm thấy đơn độc.", weights: { empath: 3, architect: 1 } },
+          { text: "Gọi cấp cứu từ xa và quan sát xem có dấu hiệu dàn dựng hay nguy hiểm nào không.", weights: { architect: 2, strategist: 2 } }
+        ]
+      }
+    ];
+
+    const archetypes = {
+      strategist: {
+        title: "Nhà Chiến Lược Lạnh Lùng",
+        tagline: "“Cảm xúc là nhiễu sóng; quy luật và kết quả mới là sự thật.”",
+        coreTrait: "Bạn sở hữu cái đầu lạnh hiếm có. Trước biến cố, khi người khác hoảng loạn hoặc bị cảm xúc chi phối, bạn tự động lùi lại một bước để nhìn toàn cảnh và tìm phương án tối ưu. Người ngoài thường thấy bạn điềm tĩnh, sắc sảo, đôi khi hơi khó gần.",
+        blindSpot: "Bạn có xu hướng kiểm soát mọi thứ quá mức và phòng vệ cao. Vì luôn đề phòng rủi ro hoặc động cơ ẩn giấu của người khác, bạn dễ tự cô lập cảm xúc và hiếm khi cho phép ai bước qua lớp ranh giới an toàn.",
+        advice: "Không phải mối quan hệ nào cũng là một ván cờ. Đôi khi hãy cho phép bản thân được “mất kiểm soát” một chút bên cạnh những người đáng tin cậy."
+      },
+      empath: {
+        title: "Người Đọc Vị Thầm Lặng",
+        tagline: "“Bạn nghe được cả những điều người khác chưa từng nói thành lời.”",
+        coreTrait: "Bạn có trực giác xã hội cực kỳ nhạy bén. Chỉ qua một ánh mắt hay tông giọng lệch nhịp, bạn đã đoán được tâm trạng của đối phương. Bạn mang lại cảm giác an toàn, dễ chịu nên thường trở thành nơi trút bầu tâm sự của nhiều người.",
+        blindSpot: "Bạn dễ hấp thụ cảm xúc tiêu cực từ môi trường xung quanh như một miếng bọt biển. Nỗi sợ làm người khác tổn thương hoặc phá vỡ sự hòa khí đôi khi khiến bạn nuốt ngược ấm ức vào trong và ngại nói lời từ chối.",
+        advice: "Lòng tốt không có ranh giới sẽ biến thành sự tự ngược đãi. Hãy học cách đặt nhu cầu của bản thân ngang hàng với người khác."
+      },
+      maverick: {
+        title: "Kẻ Phá Cách Bản Năng",
+        tagline: "“Quy tắc sinh ra để tham khảo, không phải để nhốt kín cuộc đời.”",
+        coreTrait: "Bạn hành động nhanh, ghét sự rập khuôn và có khả năng thích nghi đáng kinh ngạc khi kế hoạch đổ vỡ. Năng lượng của bạn đến từ trải nghiệm mới mẻ và cảm giác tự do tự tại. Người xung quanh bị thu hút bởi sự táo bạo và thẳng thắn của bạn.",
+        blindSpot: "Bạn rất dễ tụt hứng khi mọi thứ đi vào guồng ổn định hoặc đòi hỏi sự kiên nhẫn với tiểu tiết. Đôi lúc sự bốc đồng khiến bạn bỏ qua những cảnh báo rủi ro mà lẽ ra chỉ cần chậm lại 5 phút là thấy rõ.",
+        advice: "Tốc độ là lợi thế, nhưng chiều sâu mới tạo nên sức bền. Hãy giữ bên mình một người cộng sự giỏi chi tiết để cân bằng những bước nhảy vọt của bạn."
+      },
+      architect: {
+        title: "Người Kiến Tạo Nội Tâm",
+        tagline: "“Thế giới bên trong bạn rộng lớn hơn rất nhiều so với những gì bạn thể hiện.”",
+        coreTrait: "Bạn sống theo hệ giá trị nội tại vững chắc, không dễ bị đám đông dẫn dắt hay lung lay bởi những lời khen chê bề nổi. Bạn quan sát nhiều hơn nói, trân trọng sự chân thật và luôn tìm kiếm ý nghĩa sâu xa đằng sau mỗi hành động.",
+        blindSpot: "Bạn suy nghĩ quá nhiều (overthinking) và tự đặt tiêu chuẩn khắt khe cho chính mình. Đôi khi vì phân tích quá kỹ mọi kịch bản xấu nhất, bạn vô tình chần chừ và bỏ lỡ cơ hội ngay trước mắt.",
+        advice: "Sự hoàn hảo trong suy nghĩ không giá trị bằng một hành động chưa hoàn hảo ngoài đời thực. Hãy thử bước đi trước khi có đủ 100% câu trả lời."
+      }
+    };
+
+    const labelsMap = {
+      strategist: "Lý trí & Chiến lược",
+      empath: "Thấu cảm & Kết nối",
+      maverick: "Bản năng & Phá cách",
+      architect: "Nội tâm & Chiều sâu"
+    };
+
+    let currentIdx = 0;
+    let timeLeft = 120;
+    let timerInterval = null;
+    let scores = { strategist: 0, empath: 0, maverick: 0, architect: 0 };
+
+    const introScreen = document.getElementById("intro-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const timerEl = document.getElementById("timer");
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const scenarioText = document.getElementById("scenario-text");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+
+    function startQuiz() {
+      currentIdx = 0;
+      timeLeft = 120;
+      scores = { strategist: 0, empath: 0, maverick: 0, architect: 0 };
+
+      introScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      updateTimerDisplay();
+      renderQuestion();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          showResult(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const secs = String(timeLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${mins}:${secs}`;
+      if (timeLeft <= 20) {
+        timerEl.classList.add("warning");
+      } else {
+        timerEl.classList.remove("warning");
+      }
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      progressText.textContent = `Câu ${currentIdx + 1} / ${questions.length}`;
+      progressFill.style.width = `${(currentIdx / questions.length) * 100}%`;
+      scenarioText.textContent = q.scenario;
+      questionText.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(opt.weights);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(weights) {
+      for (const key in weights) {
+        scores[key] += weights[key];
+      }
+      currentIdx++;
+      if (currentIdx < questions.length) {
+        renderQuestion();
+      } else {
+        clearInterval(timerInterval);
+        showResult(false);
+      }
+    }
+
+    function showResult(isTimeout) {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const primaryKey = sorted[0][0];
+      const secondaryKey = sorted[1][0];
+      const profile = archetypes[primaryKey];
+
+      document.getElementById("result-sub").textContent = isTimeout
+        ? `HẾT GIỜ (${currentIdx}/${questions.length} CÂU) • NGUYÊN MẪU NỔI TRỘI`
+        : `HOÀN THÀNH TRONG ${120 - timeLeft} GIÂY • NGUYÊN MẪU CHỦ ĐẠO`;
+
+      document.getElementById("archetype-title").textContent = profile.title;
+      document.getElementById("archetype-tagline").textContent = profile.tagline;
+      document.getElementById("core-trait").textContent =
+        `${profile.coreTrait} Ngoài ra, bạn còn mang sắc thái phụ của nhóm "${archetypes[secondaryKey].title}", giúp phản ứng của bạn linh hoạt hơn tùy bối cảnh.`;
+      document.getElementById("blind-spot").textContent = profile.blindSpot;
+      document.getElementById("advice-text").textContent = profile.advice;
+
+      const barsContainer = document.getElementById("bars-container");
+      barsContainer.innerHTML = "";
+      sorted.forEach(([key, val]) => {
+        const pct = Math.round((val / total) * 100);
+        barsContainer.innerHTML += `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${labelsMap[key]}</span>
+              <strong>${pct}%</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById("start-btn").onclick = startQuiz;
+    document.getElementById("restart-btn").onclick = startQuiz;
+  </script>
+</body>
+</html>
